@@ -19,8 +19,8 @@ keeps only HEY's own builder facts with their provenance, and writes them as NDJ
 
 ## Why Robinhood Chain only
 
-HEY researches Robinhood Chain (chain id `4663`, CAIP-2 `eip155:4663`) and nothing else. Every
-snapshot declares `chainId: 4663`; a record that names any other chain stops the run with
+hey-data reads HEY's Robinhood Chain records only (chain id `4663`, CAIP-2 `eip155:4663`), HEY's
+home chain and the API's default. Every snapshot declares `chainId: 4663`; a record that names any other chain stops the run with
 `unsupported_chain` rather than being written.
 
 ## Install
@@ -40,8 +40,8 @@ Node 22 or newer. Runtime dependencies: `@hey-research-lab/sdk` (HEY's typed API
 
 ## Smallest working example
 
-A quick snapshot without per-project detail reads (about 800 requests, roughly 15 minutes at the
-default pace):
+A quick snapshot without per-project detail reads (about 1,800 requests, most of them the change
+ledger's pages; roughly 35 minutes at the default pace):
 
 ```sh
 pnpm generate --out snapshot --no-details --evidence-limit 0
@@ -49,7 +49,7 @@ head -n 1 snapshot/projects.ndjson
 ```
 
 The full snapshot reads each project's dossier and coverage too (about two requests per project;
-roughly three and a half hours for ~5,500 projects). Stop it at any time; the same command resumes.
+roughly five hours for ~5,650 projects: the weekly run of 30 Nov 2026 took 4 h 45 min). Stop it at any time; the same command resumes.
 
 ```sh
 pnpm generate --out snapshot
