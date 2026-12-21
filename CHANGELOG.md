@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## Unreleased
 
+- Dependencies: `@hey-research-lab/sdk` `^0.7.0` (was `^0.2.0`). The snapshot reads and its allowlists are unchanged.
+- Security: dependency updates, development install only. vite moves to 8.4 as a devDependency (GHSA-p4f5-76q4-ffq7; vitest takes it as a peer, which a pnpm override does not reach), and pnpm overrides move cross-spawn to 7.1 (GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh) and minimatch to 11.0.8 or later (GHSA-c859-jr93-m5j4, GHSA-cf2h-pxjq-68xw).
+
 - The weekly snapshot stopped on 2026-11-09: HEY's API now sends a project's `ships` as `null`, with
   `shipsNotMeasured {reason, text}`, when it does not read the project's building (unknown is never `[]`), and
   the allowlist expected a list. The dossier spec now accepts `null` for that list only (`[spec, 'or-null']`);
